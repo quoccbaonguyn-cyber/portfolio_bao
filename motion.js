@@ -47,7 +47,7 @@ export function motion(updateAudio){
   const work=document.querySelector('#portfolio-work')
   const inlineBlocks=[work,document.querySelector('.sensor-replay'),document.querySelector('#lab-index')]
   const shortcuts=document.querySelectorAll('.quick-nav [data-scene],.quick-nav a')
-  let navKey,shotStart=null,shotFrom=0,shotArmed=false,touchY=0
+  let navKey,shotStart=null,shotFrom=0,shotArmed=false,touchY=0,shotLayout
   const stopShot=()=>{shotStart=null;shotArmed=false}
   function armShot(delta){
     if(delta<0)stopShot()
@@ -70,19 +70,29 @@ export function motion(updateAudio){
     raf=0
     if(paused||document.hidden)return
     const height=innerHeight
-    const aboutTop=sections[aboutIndex].offsetTop
-    if(!reduced.matches&&shotArmed&&shotStart===null&&scrollY>=4&&scrollY<aboutTop){
+    if(!reduced.matches&&shotArmed&&shotStart===null&&scrollY>=4&&scrollY<sections[aboutIndex].offsetTop){
       shotArmed=false
       shotFrom=scrollY
+      shotLayout={aboutTop:sections[aboutIndex].offsetTop,identityBottom:sections[0].getBoundingClientRect().bottom+shotFrom,
+        mapTop:sections[intelligenceIndex].getBoundingClientRect().top+shotFrom}
       shotStart=time
     }
     if(shotStart!==null){
       const t=Math.min(1,(time-shotStart)/1250)
-      const end=aboutTop+.6*height
-      scrollTo({top:shotFrom+(end-shotFrom)*t*t*(3-2*t),behavior:'instant'})
+      const end=shotLayout.aboutTop+.6*height
+      const y=shotFrom+(end-shotFrom)*t*t*(3-2*t)
+      scrollTo({top:y,behavior:'instant'})
       dirty=true
       if(t===1)stopShot()
-      else schedule()
+      else{
+        const top=shotLayout.aboutTop-y
+        frames[0].style.setProperty('--exit',Math.max(0,Math.min(1,1-(shotLayout.identityBottom-y)/height)))
+        frames[aboutIndex].style.setProperty('--entry',Math.max(0,Math.min(1,top/height)))
+        courtShot({top},height,false,{top:shotLayout.mapTop-y})
+        updateAudio((.98-top/height)/1.53,0,0,0,0)
+        schedule()
+        return
+      }
     }
     if(dirty){
       dirty=false

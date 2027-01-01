@@ -425,7 +425,13 @@ header .brand{background:#090b0de8;padding:0 .55em}
 
 :is(#about,.archive)>.chapter-frame{touch-action:pan-x pinch-zoom}
 @media(max-width:700px){
-  .court-shot svg{filter:none}
-  .shot-ball,.shot-net{filter:blur(.65px)}
+  .court-shot svg{filter:none;height:auto;aspect-ratio:640/440;inset:50% 0 auto;transform:translateY(-50%);overflow:visible}
+  .court-shot{contain:layout paint}
+  .shot-net{stroke-opacity:.86}
+  #identity .portrait:after{animation-name:mobile-haze}
+  @keyframes mobile-haze{to{transform:translate3d(-3%,0,0)}}
+  #about .art{mix-blend-mode:normal}
+  #identity .portrait,#about .art{transform:translateZ(0);will-change:opacity}
+  .shot-mist{will-change:transform,opacity}
   .archive .art{mix-blend-mode:normal}
 }

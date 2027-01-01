@@ -38,11 +38,12 @@ export function createCourtShot() {
   document.body.append(stage)
   const camera = stage.querySelector('.shot-camera')
   const ball = stage.querySelector('.shot-ball')
+  const marks=ball.querySelector('.spin-marks')
   const trail = stage.querySelector('.ball-trail')
   const net = stage.querySelector('.shot-net')
   const artwork = stage.querySelector('svg')
   const mist = stage.querySelector('.shot-mist')
-  let previous = -1, lastBridge, wasStill
+  let previous = -1, lastBridge, wasStill, lastReveal, lastPresence, lastFade
   function position(t) {
     if (t > 1) return [462 + 20*(t-1), 173 + 410*(t-1)]
     const u = 1-t
@@ -56,9 +57,16 @@ export function createCourtShot() {
     previous=p
     wasStill=still
     const reveal = still ? 1 : smooth(.79,.98,p)
-    identity.style.setProperty('--portrait-presence',still ? 1 : 1-smooth(.01,.32,p))
-    about.style.setProperty('--court-reveal',reveal)
-    copy.inert = reveal===0
+    const presence=still ? 1 : 1-smooth(.01,.32,p)
+    if(presence!==lastPresence){
+      identity.style.setProperty('--portrait-presence',presence)
+      lastPresence=presence
+    }
+    if(reveal!==lastReveal){
+      about.style.setProperty('--court-reveal',reveal)
+      copy.inert=reveal===0
+      lastReveal=reveal
+    }
     stage.hidden = still || p===0 || (p===1 && bridge===0) || bridge>=.90
     if(stage.hidden)return
     const t=clamp((p-.22)/.57)+.17*smooth(.79,.92,p)
@@ -69,13 +77,17 @@ export function createCourtShot() {
     const ty=-(y-326)*.55*follow-14*follow
     camera.setAttribute('transform',`translate(320 220) scale(${zoom}) translate(${-320+tx/zoom} ${-220+ty/zoom})`)
     ball.setAttribute('transform',`translate(${x} ${y}) scale(${1+.52*Math.sin(Math.PI*Math.min(t,1))})`)
-    ball.querySelector('.spin-marks').setAttribute('transform',`rotate(${t*630})`)
-    const points=Array.from({length:9},(_,i)=>position(Math.max(0,t-(8-i)*.012)))
-    trail.setAttribute('d',points.map(([a,b],i)=>(i?'L':'M')+a+' '+b).join(' '))
+    marks.setAttribute('transform',`rotate(${t*630})`)
+    const [ax,ay]=position(Math.max(0,t-.096))
+    const [mx,my]=position(Math.max(0,t-.048))
+    trail.setAttribute('d',`M${ax} ${ay}Q${2*mx-(ax+x)/2} ${2*my-(ay+y)/2} ${x} ${y}`)
     const flex=Math.sin(Math.PI*smooth(.79,.94,p))
     net.setAttribute('transform',`translate(462 173) rotate(${-18*flex}) scale(${1-flex*.13} ${1+flex*.58}) translate(-462 -173)`)
     const fade=1-smooth(.88,1,p)
-    for(const part of camera.children)if(part!==net)part.style.opacity=fade
+    if(fade!==lastFade){
+      for(const part of camera.children)if(part!==net)part.style.opacity=fade
+      lastFade=fade
+    }
     net.lastElementChild.style.opacity=1-.88*smooth(.90,1,p)
     artwork.style.opacity=smooth(.19,.31,p)*(1-smooth(.02,.19,bridge))
     mist.style.opacity=smooth(0,.21,p)*(1-smooth(.17,.37,p))

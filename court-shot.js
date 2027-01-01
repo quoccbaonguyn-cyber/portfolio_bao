@@ -59,7 +59,7 @@ export function createCourtShot() {
     identity.style.setProperty('--portrait-presence',still ? 1 : 1-smooth(.01,.32,p))
     about.style.setProperty('--court-reveal',reveal)
     copy.inert = reveal===0
-    stage.hidden = still || p===0 || bridge>=.90
+    stage.hidden = still || p===0 || (p===1 && bridge===0) || bridge>=.90
     if(stage.hidden)return
     const t=clamp((p-.22)/.57)+.17*smooth(.79,.92,p)
     const [x,y]=position(t)
@@ -73,7 +73,7 @@ export function createCourtShot() {
     const points=Array.from({length:9},(_,i)=>position(Math.max(0,t-(8-i)*.012)))
     trail.setAttribute('d',points.map(([a,b],i)=>(i?'L':'M')+a+' '+b).join(' '))
     const flex=Math.sin(Math.PI*smooth(.79,.94,p))
-    net.setAttribute('transform',`translate(462 173) scale(${1-flex*.13} ${1+flex*.58}) translate(-462 -173)`)
+    net.setAttribute('transform',`translate(462 173) rotate(${-18*flex}) scale(${1-flex*.13} ${1+flex*.58}) translate(-462 -173)`)
     const fade=1-smooth(.88,1,p)
     for(const part of camera.children)if(part!==net)part.style.opacity=fade
     net.lastElementChild.style.opacity=1-.88*smooth(.90,1,p)

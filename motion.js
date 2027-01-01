@@ -44,6 +44,24 @@ export function motion(updateAudio){
   const count=document.querySelector('#counter'),next=document.querySelector('#next')
   const progress=document.querySelector('.progress')
   let active=-1,paused=false,dirty=true,raf=0,last=0
+  const work=document.querySelector('#portfolio-work')
+  const inlineBlocks=[work,document.querySelector('.sensor-replay'),document.querySelector('#lab-index')]
+  const shortcuts=document.querySelectorAll('.quick-nav [data-scene],.quick-nav a')
+  let navKey,shotStart=null,shotFrom=0,shotArmed=false,touchY=0
+  const stopShot=()=>{shotStart=null;shotArmed=false}
+  function armShot(delta){
+    if(delta<0)stopShot()
+    else if(delta>0&&scrollY<sections[aboutIndex].offsetTop&&!paused){shotArmed=true;invalidate()}
+  }
+  addEventListener('wheel',event=>armShot(event.deltaY),{passive:true})
+  addEventListener('touchstart',event=>{touchY=event.touches[0].clientY},{passive:true})
+  addEventListener('touchmove',event=>{
+    const y=event.touches[0].clientY
+    armShot(touchY-y)
+    touchY=y
+  },{passive:true})
+  addEventListener('pointerdown',stopShot,{passive:true})
+  addEventListener('keydown',stopShot)
   function schedule(){
     if(!raf&&!paused&&!document.hidden)raf=requestAnimationFrame(render)
   }
@@ -51,9 +69,23 @@ export function motion(updateAudio){
   function render(time){
     raf=0
     if(paused||document.hidden)return
+    const height=innerHeight
+    const aboutTop=sections[aboutIndex].offsetTop
+    if(!reduced.matches&&shotArmed&&shotStart===null&&scrollY>=4&&scrollY<aboutTop){
+      shotArmed=false
+      shotFrom=scrollY
+      shotStart=time
+    }
+    if(shotStart!==null){
+      const t=Math.min(1,(time-shotStart)/1250)
+      const end=aboutTop+.6*height
+      scrollTo({top:shotFrom+(end-shotFrom)*t*t*(3-2*t),behavior:'instant'})
+      dirty=true
+      if(t===1)stopShot()
+      else schedule()
+    }
     if(dirty){
       dirty=false
-      const height=innerHeight
       replay(height,reduced.matches)
       const bounds=sections.map(section=>section.getBoundingClientRect())
       const shutdownPhase=reduced.matches?1:Math.max(0,Math.min(1,(.22-bounds[contactIndex].top/height)/.98))
@@ -64,6 +96,9 @@ export function motion(updateAudio){
         shutdown.style.opacity=1-dim*dim*(3-2*dim)
         contactCopy.style.opacity=reveal*reveal*(3-2*reveal)
         contactCopy.inert=reveal===0
+        const locator=contact.querySelector('.contact-locator')
+        locator.style.opacity=contactCopy.style.opacity
+        locator.inert=contactCopy.inert
       }
       updateAudio((.98-bounds[aboutIndex].top/height)/1.53,(.9-bounds[tunnelIndex].top/height)/1.56,(.83-bounds[coreIndex].top/height)/2.53,(.95-bounds[intelligenceIndex].top/height)/1.58,(.93-bounds[layersIndex].top/height)/1.58)
       flight(bounds[coreIndex],height,reduced.matches)
@@ -81,12 +116,20 @@ export function motion(updateAudio){
       layerDive(bounds[layersIndex],height,reduced.matches)
       packetTunnel(bounds[tunnelIndex],height,reduced.matches)
       tunnelExit(bounds[networkIndex],height,reduced.matches)
+      const inlineBounds=inlineBlocks.map(block=>block.getBoundingClientRect())
+      const inWork=inlineBounds[0].top<height*.55&&inlineBounds[0].bottom>height*.45
+      document.body.classList.toggle('inline-reading',inlineBounds.some(r=>r.height&&r.top<height&&r.bottom>0))
+      const key=inWork?'work':chapter===3||chapter===4?2:chapter
+      if(navKey!==key){
+        navKey=key
+        for(const item of shortcuts){
+          const current=(item.dataset.scene===undefined?'work':Number(item.dataset.scene))===key
+          if(current)item.setAttribute('aria-current','location')
+          else item.removeAttribute('aria-current')
+        }
+      }
       if(active!==chapter){
         active=chapter
-        const group=active===1?0:active===3||active===4?2:active
-        for(const button of document.querySelectorAll('.quick-nav button')){
-          button.setAttribute('aria-current',Number(button.dataset.scene)===group?'location':'false')
-        }
         const end=active===sections.length-1
         count.innerHTML='0'+(active+1)+' <em>/</em> 08'
         next.firstElementChild.textContent=end?'Back to top':'Scroll'

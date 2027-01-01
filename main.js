@@ -1,4 +1,3 @@
-import {enableAtmosphere} from './atmosphere.js'
 import {sceneAudio} from './scene-audio.js'
 import {archiveView} from './archive-view.js'
 import {figure, labArt, topicArt} from './illustration.js'
@@ -11,6 +10,22 @@ try{
   if(sessionStorage.terminalIntro || scrollY || location.hash)intro.remove()
   sessionStorage.terminalIntro='1'
 }catch{}
+if(intro.isConnected&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const alphabet='01·⌁:/<>λΔ'
+  const rain=intro.querySelector('.matrix-rain')
+  for(let i=0;i<24;i++){
+    const column=document.createElement('i')
+    column.textContent=Array.from({length:22},(_,j)=>alphabet[(i*7+j*j+j)%alphabet.length]).join(' ')
+    column.style.setProperty('--delay',-(i*137%950)+'ms')
+    rain.append(column)
+  }
+}
+$('#copy-email').onclick=async event=>{
+  const button=event.currentTarget
+  const email=$('#contact a[href^="mailto:"]').href.slice(7)
+  try{await navigator.clipboard.writeText(email);button.textContent='Email copied'}
+  catch{button.textContent=email}
+}
 intro.addEventListener('animationend',e=>{if(e.target===intro)intro.remove()})
 addEventListener('scroll',()=>intro.remove(),{once:true})
 addEventListener('pointerdown',()=>intro.remove(),{once:true})
@@ -62,7 +77,7 @@ labs.addEventListener('toggle',event=>{
 },true)
 $('#nexora').insertAdjacentHTML('beforeend',archiveView(titles,true))
 const pause=motion(sceneAudio($('#sound')))
-enableAtmosphere()
+
 
 const commands={
   whoami:'Nguyễn Quốc Bảo / James Nguyen\nQuy Nhon — Ho Chi Minh City, Vietnam',
@@ -104,7 +119,6 @@ function terminal(){
   $('form').onsubmit=e=>{e.preventDefault();run(input.value)}
   run('skills')
 }
-const github='https://github.com/quoccbaonguyn-cyber'
 function openPanel(type){
   if(type==='os')terminal()
   else if(Object.hasOwn(notebooks,type))panel.innerHTML=renderNotebook(type)

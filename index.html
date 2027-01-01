@@ -21,14 +21,14 @@
 <body>
 <header>
 <button class="brand" data-scene="0">quoccbaonguyn</button>
-<nav class="quick-nav" aria-label="Chapter shortcuts"><button data-scene="0">Profile</button><button data-scene="2">CTF</button><button data-scene="5">Network</button><button data-scene="6">NEXORA</button><a href="#portfolio-work">Work</a><button data-scene="7">Contact</button></nav><div class="tools">
+<nav class="quick-nav" aria-label="Chapter shortcuts"><button data-scene="1">Profile</button><button data-scene="2">CTF</button><button data-scene="5">Network</button><button data-scene="6">NEXORA</button><a href="#portfolio-work">Work</a><button data-scene="7">Contact</button></nav><div class="tools">
 
 <button class="menu" data-open="nav" aria-label="Open field archive"><span>Archive</span><b></b></button>
 </div>
 </header>
 <main>
 <section id="identity">
-<div class="portrait"><img src="/art/bao-shirt.webp" alt="Front-facing portrait of Nguyễn Quốc Bảo" id="photo"><canvas id="scanner" aria-hidden="true"></canvas></div>
+<div class="portrait"><img src="/art/bao-shirt.webp" alt="Front-facing portrait of Nguyễn Quốc Bảo" id="photo"></div>
 
 <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="heroText">
@@ -50,17 +50,17 @@
 </div>
 </section>
 <section class="archive" id="intelligence" style="--ink:#39e9ec">
-<div class="art"><img src="/art/world.webp" alt="Connected points on a digital globe"></div>
+<div class="art"><img loading="lazy" decoding="async" src="/art/atlas.svg" alt="Connected points on a digital globe"></div>
 <h2>CTF Archive <small>01 / 03</small></h2>
 <div class="rows"><button data-topic="0">OSINT</button><button data-topic="1">Web Exploitation</button></div>
 </section>
 <section class="archive" id="deconstruction" style="--ink:#aabaff">
-<div class="art"><img src="/art/layers.webp" alt="Stack of violet glass layers"></div>
+<div class="art"><img loading="lazy" decoding="async" src="/art/layers.webp" alt="Stack of violet glass layers"></div>
 <h2>CTF Archive <small>02 / 03</small></h2>
 <div class="rows"><button data-topic="2">Cryptography</button><button data-topic="3">Reverse Engineering</button></div>
 </section>
 <section class="archive" id="infrastructure" style="--ink:#ffc355">
-<div class="art"><img src="/art/fiber.webp" alt="Converging fiber optics"></div>
+<div class="art"><img loading="lazy" decoding="async" src="/art/fiber.webp" alt="Converging fiber optics"></div>
 <h2>CTF Archive <small>03 / 03</small></h2>
 <div class="rows"><button data-topic="4">Linux</button><button data-topic="5">Networking</button></div>
 </section>
@@ -74,8 +74,8 @@
 </section>
 <section id="contact" style="--ink:#efa963">
 <div class="copy"><small>Ho Chi Minh City &nbsp; / &nbsp; Vietnam</small><h2>Contact</h2>
-<nav aria-label="Contact Nguyễn Quốc Bảo"><a href="mailto:nguyenquocbao291177@gmail.com"><small>Email</small>nguyenquocbao291177@gmail.com ↗</a><a href="https://github.com/quoccbaonguyn-cyber" target="_blank" rel="noopener"><small>GitHub</small>quoccbaonguyn-cyber ↗</a><a href="https://www.instagram.com/nb_jabo/" target="_blank" rel="noopener"><small>Instagram</small>@nb_jabo ↗</a><a href="https://www.linkedin.com/in/nguyen-bao-4b826b40a/" target="_blank" rel="noopener"><small>LinkedIn</small>Nguyễn Quốc Bảo ↗</a></nav></div></section>
-<canvas id="particles" aria-hidden="true"></canvas>
+<nav aria-label="Contact Nguyễn Quốc Bảo"><a href="mailto:nguyenquocbao291177@gmail.com"><small>Email</small>nguyenquocbao291177@gmail.com ↗</a><a href="https://github.com/quoccbaonguyn-cyber" target="_blank" rel="noopener"><small>GitHub</small>quoccbaonguyn-cyber ↗</a><a href="https://www.instagram.com/nb_jabo/" target="_blank" rel="noopener"><small>Instagram</small>@nb_jabo ↗</a><a href="https://www.linkedin.com/in/nguyen-bao-4b826b40a/" target="_blank" rel="noopener"><small>LinkedIn</small>Nguyễn Quốc Bảo ↗</a></nav></div><aside class="contact-locator"><small>Ho Chi Minh City</small><p>10.82° N<br>106.63° E</p><button type="button" id="copy-email">Copy email ↗</button></aside></section>
+
 </main>
 <footer>
 <button id="sound" aria-label="Portfolio soundtrack" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button>
@@ -84,15 +84,7 @@
 </footer>
 <div class="progress"></div>
 <dialog aria-label="Portfolio details"><button id="close">Close &nbsp; ×</button><div id="panel"></div></dialog>
-<div id="intro" aria-hidden="true">
-  <div class="boot-log">
-    <span>$ ./quoccbaonguyn --init</span>
-    <span>&gt; opening field archive ... ok</span>
-    <span>&gt; indexing network labs ... ok</span>
-    <span>&gt; loading NEXORA ......... ok</span>
-    <span>&gt; welcome, guest<span class="boot-caret">_</span></span>
-  </div>
-</div>
+<div id="intro" aria-hidden="true"><div class="matrix-rain"></div><span class="matrix-id">quoccbaonguyn<span> / init</span></span></div>
 <script type="module" src="/main.js"></script>
 </body>
 </html>

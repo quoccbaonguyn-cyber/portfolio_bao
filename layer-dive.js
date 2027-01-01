@@ -28,7 +28,7 @@ export function createLayerDive(){
     const dive=still?0:range(0,.42,p)
     const split=range(.34,.79,p)
     const content=still?1:range(.80,.97,p)
-    globe.style.setProperty('--dive-scale',1+dive*2.6)
+    globe.style.setProperty('--dive-scale',1+dive*(innerWidth<700 ? .65 : 2.6))
     section.style.setProperty('--layers-visible',still?1:range(.62,.88,p))
     section.style.setProperty('--layers-copy',content)
     rows.inert=content===0

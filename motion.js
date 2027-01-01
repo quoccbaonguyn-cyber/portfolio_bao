@@ -143,6 +143,24 @@ export function motion(updateAudio){
       schedule()
     }
   }
+  for(let i=aboutIndex;i<=tunnelIndex;i++){
+    const frame=frames[i]
+    let start
+    frame.addEventListener('pointerdown',event=>{
+      start=event.pointerType==='touch'&&event.isPrimary?[event.clientX,event.clientY,event.pointerId]:null
+    })
+    frame.addEventListener('pointercancel',()=>{start=null})
+    frame.addEventListener('pointerup',event=>{
+      if(!start||event.pointerId!==start[2])return
+      const dx=event.clientX-start[0],dy=event.clientY-start[1]
+      start=null
+      if(paused||Math.abs(dy)<28||Math.abs(dx)>=Math.abs(dy))return
+      const cancelTap=e=>{e.preventDefault();e.stopPropagation()}
+      frame.addEventListener('click',cancelTap,{capture:true,once:true})
+      setTimeout(()=>frame.removeEventListener('click',cancelTap,true),0)
+      jump(i+(dy<0?1:-1))
+    })
+  }
   next.onclick=()=>jump((active+1)%sections.length)
   const visible=new IntersectionObserver(entries=>{
     for(const e of entries)e.target.classList.toggle('in-view',e.isIntersecting)

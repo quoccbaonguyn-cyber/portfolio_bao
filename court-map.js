@@ -52,7 +52,7 @@ export function createCourtMap(){
     last=p;wasStill=still
     const reveal=still?1:ramp(.45,.70,p)
     const arrival=still?1:ramp(.78,.96,p)
-    scene.style.setProperty('--map-zoom',still?1:1+.82*ramp(.57,.89,p))
+    scene.style.setProperty('--map-zoom',still?1:1+(innerWidth<700 ? .32 : .82)*ramp(.57,.89,p))
     scene.style.setProperty('--map-reveal',reveal)
     scene.style.setProperty('--map-arrival',arrival)
     menu.inert=arrival===0

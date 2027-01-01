@@ -422,3 +422,10 @@ header .brand{background:#090b0de8;padding:0 .55em}
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
   .sensor-replay{margin-top:132svh}
 }
+
+:is(#about,.archive)>.chapter-frame{touch-action:pan-x pinch-zoom}
+@media(max-width:700px){
+  .court-shot svg{filter:none}
+  .shot-ball,.shot-net{filter:blur(.65px)}
+  .archive .art{mix-blend-mode:normal}
+}

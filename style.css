@@ -232,14 +232,14 @@ main section:last-of-type{margin:0;padding:0;min-height:100svh}
   main section:not(:first-of-type)>.chapter-frame{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
   main section:not(:first-of-type)>.chapter-frame.in-view{opacity:1;transform:none}
 }
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 main section:where(:not(:last-of-type)){min-height:144svh;margin-bottom:-35svh;padding-bottom:0}
 main section:has(#lab-index:not([hidden])){margin-bottom:0}
 main section:not(:first-of-type)>.chapter-frame{opacity:clamp(0,calc(1 - var(--entry)),1)}
 }
 .packet-flight{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .packet-flight[hidden]{display:none}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 main #nexora{min-height:235svh}
 #nexora .machine{clip-path:none;transform-origin:76% 42%;transform:scale(calc(1 + var(--penetration,0)*.87))}
 #nexora .copy{opacity:var(--arrival,0);transform:translateY(calc((1 - var(--arrival,0))*25px))}
@@ -250,7 +250,7 @@ main #nexora{min-height:235svh}
 .court-shot[hidden]{display:none}
 .court-shot svg{position:absolute;width:100%;height:100%;inset:0}
 .shot-mist{position:absolute;inset:-12%;background:radial-gradient(ellipse at 28% 44%,#8595a026,transparent 35%),radial-gradient(ellipse at 76% 56%,#75828d1c,transparent 30%)}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 main #about{min-height:224svh}
 #identity .portrait{opacity:calc(.81 * var(--portrait-presence,1))}
 #identity .heroText,#identity .reticle{opacity:var(--portrait-presence,1)}
@@ -258,14 +258,14 @@ main #about{min-height:224svh}
 }
 .court-map{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .court-map[hidden]{display:none}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 main #intelligence{min-height:230svh}
 #intelligence .chapter-frame .art{transform-origin:56.81% 31.44%;transform:scale(var(--map-zoom,1));opacity:var(--map-reveal,0)}
 #intelligence h2,#intelligence .rows{opacity:var(--map-arrival,0)}
 }
 .layer-dive{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .layer-dive[hidden]{display:none}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 main #deconstruction{min-height:233svh}
 #intelligence .chapter-frame .art{transform:scale(var(--map-zoom,1)) scale(var(--dive-scale,1))}
 #deconstruction .chapter-frame .art{transform:none;opacity:var(--layers-visible,0)}
@@ -336,7 +336,7 @@ header .brand:before{content:'';display:inline-block;width:.55em;height:.55em;ma
 main #nexora:has(.inline-collection){margin-bottom:0}
 .inline-collection h2{font-size:clamp(40px,7vw,100px)}
 .quick-nav a{display:grid;align-items:center;font:11px var(--mono);text-transform:uppercase}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 main #infrastructure{min-height:232svh}
 #deconstruction .chapter-frame .art{opacity:calc(var(--layers-visible,0)*var(--breakup,1))}
 #infrastructure .chapter-frame .art{transform:none;opacity:var(--tunnel-image,0)}
@@ -347,7 +347,7 @@ main #infrastructure{min-height:232svh}
 .tunnel-exit[hidden]{display:none}
 #contact .chapter-frame{background-color:#030405;background-image:inherit}
 #contact nav small{color:#bbc1c7}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 main #network{min-height:230svh}
 #infrastructure .chapter-frame .art{transform-origin:49% 48%;transform:scale(var(--exit-zoom,1));opacity:calc(var(--tunnel-image,0)*var(--exit-fade,1))}
 #network .copy,#network .labels,#network .packet{opacity:var(--network-copy,0)}
@@ -356,7 +356,7 @@ main #network{min-height:230svh}
 .core-x{width:.56em;height:.72em;align-self:baseline;overflow:visible;flex:none}
 .core-x path{fill:none;stroke:currentColor;stroke-width:6}
 .core-x .seam{stroke:#ff6351}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){
 #nexora .copy{opacity:1;transform:none}
 #nexora .copy>:not(.core-title),#nexora .core-title span{opacity:var(--arrival,0)}
 #nexora .core-title{letter-spacing:-.08em}
@@ -393,7 +393,7 @@ main #network{min-height:230svh}
 
 .shutdown-core,.shutdown-core img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .shutdown-core img{object-fit:cover;object-position:76% 42%;transform:scale(1.08);transform-origin:76% 42%}
-@media(prefers-reduced-motion:no-preference){main #contact{min-height:195svh}#contact .copy{opacity:0}}
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){main #contact{min-height:195svh}#contact .copy{opacity:0}}
 @media(prefers-reduced-motion:reduce){.shutdown-core{display:none}}
 
 .nfc-entry #intro{display:none}

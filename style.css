@@ -424,14 +424,10 @@ header .brand{background:#090b0de8;padding:0 .55em}
   .contact-locator small,.contact-locator p{display:none}
 }
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
-  .sensor-replay{margin-top:193svh}
+  .sensor-replay{margin-top:132svh}
 }
 
-@media (prefers-reduced-motion:no-preference){
-  :is(#about,.archive,#network,#nexora)>.chapter-frame{touch-action:pan-x pinch-zoom}
-  #network:has(#lab-index:not([hidden]))>.chapter-frame{touch-action:auto}
-  .replay-stage{touch-action:var(--replay-touch,pan-x pinch-zoom)}
-}
+:is(#about,.archive)>.chapter-frame{touch-action:pan-x pinch-zoom}
 @media(max-width:700px){
   .court-shot svg{filter:none;height:auto;aspect-ratio:640/440;inset:50% 0 auto;transform:translateY(-50%);overflow:visible}
   .court-shot{contain:layout paint}

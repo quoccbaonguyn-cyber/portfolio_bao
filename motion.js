@@ -9,13 +9,12 @@ import {createFields} from './fields.js'
 export const titles=['Identity','Profile','Intelligence','Deconstruction','Infrastructure','Network','NEXORA','Contact']
 const sections=[...document.querySelectorAll('main > section')]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function landingTop(section){
+export function jump(index){
+  const section=sections[index]
+  if(!section)return
   const landingRatio={nexora:1.74,about:.6,intelligence:.65,deconstruction:.68,infrastructure:.7,network:.7,contact:.84}[section.id]||0
   const landing=reduced.matches?0:innerHeight*landingRatio
-  return scrollY+section.getBoundingClientRect().top+landing
-}
-export function jump(index){
-  if(sections[index])scrollTo({top:landingTop(sections[index]),behavior:reduced.matches?'instant':'smooth'})
+  scrollTo({top:scrollY+section.getBoundingClientRect().top+landing,behavior:reduced.matches?'instant':'smooth'})
 }
 export function motion(updateAudio){
   const replay=mountSensorReplay()
@@ -154,53 +153,24 @@ export function motion(updateAudio){
       schedule()
     }
   }
-  const main=document.querySelector('main')
-  const demo=document.querySelector('.sensor-replay')
-  const replayStage=demo.querySelector('.replay-stage')
-  function fitReplay(){replayStage.style.setProperty('--replay-touch',replayStage.offsetHeight>innerHeight+2?'auto':'pan-x pinch-zoom')}
-  new ResizeObserver(fitReplay).observe(replayStage)
-  addEventListener('resize',fitReplay)
-  let drag=null
-  main.addEventListener('pointerdown',event=>{
-    if(event.pointerType!=='touch'||!event.isPrimary||paused){drag=null;return}
-    const frame=event.target.closest('.chapter-frame,.replay-stage')
-    if(!frame||frame===frames[0]||frame===contact||reduced.matches)return
-    const labs=document.querySelector('#lab-index')
-    if(frame===frames[networkIndex]&&!labs.hidden)return
-    if(frame.classList.contains('replay-stage')&&frame.offsetHeight>innerHeight+2)return
-    const stops=sections.slice(0,coreIndex+1).map(landingTop)
-    const demoTop=scrollY+demo.getBoundingClientRect().top
-    stops.push(demoTop+(replayStage.offsetHeight>innerHeight+2?0:innerHeight*.46),scrollY+work.getBoundingClientRect().top)
-    const origin=stops.reduce((best,y,i)=>Math.abs(y-scrollY)<Math.abs(stops[best]-scrollY)?i:best,0)
-    drag={id:event.pointerId,x:event.clientX,y:event.clientY,from:scrollY,origin,stops,moved:false}
-  })
-  main.addEventListener('pointermove',event=>{
-    if(!drag||drag.id!==event.pointerId)return
-    const dy=drag.y-event.clientY
-    if(!drag.moved){
-      if(Math.abs(dy)<7||Math.abs(dy)<=Math.abs(event.clientX-drag.x))return
-      drag.moved=true
-      event.target.setPointerCapture(event.pointerId)
-    }
-    const index=Math.max(0,Math.min(drag.stops.length-1,drag.origin+Math.sign(dy)))
-    const fraction=Math.min(1,Math.abs(dy)/(innerHeight*.75))
-    scrollTo({top:drag.from+(drag.stops[index]-drag.from)*fraction,behavior:'instant'})
-  })
-  function release(event){
-    if(!drag||drag.id!==event.pointerId)return
-    const {moved,origin,stops,y}=drag
-    drag=null
-    if(!moved)return
-    const dy=y-event.clientY
-    const step=event.type==='pointerup'&&Math.abs(dy)>=Math.min(180,innerHeight*.2)?Math.sign(dy):0
-    const index=Math.max(0,Math.min(stops.length-1,origin+step))
-    scrollTo({top:stops[index],behavior:'smooth'})
-    const cancelClick=e=>{e.preventDefault();e.stopPropagation()}
-    main.addEventListener('click',cancelClick,{capture:true,once:true})
-    setTimeout(()=>main.removeEventListener('click',cancelClick,true),0)
+  for(let i=aboutIndex;i<=tunnelIndex;i++){
+    const frame=frames[i]
+    let start
+    frame.addEventListener('pointerdown',event=>{
+      start=event.pointerType==='touch'&&event.isPrimary?[event.clientX,event.clientY,event.pointerId]:null
+    })
+    frame.addEventListener('pointercancel',()=>{start=null})
+    frame.addEventListener('pointerup',event=>{
+      if(!start||event.pointerId!==start[2])return
+      const dx=event.clientX-start[0],dy=event.clientY-start[1]
+      start=null
+      if(paused||Math.abs(dy)<28||Math.abs(dx)>=Math.abs(dy))return
+      const cancelTap=e=>{e.preventDefault();e.stopPropagation()}
+      frame.addEventListener('click',cancelTap,{capture:true,once:true})
+      setTimeout(()=>frame.removeEventListener('click',cancelTap,true),0)
+      jump(i+(dy<0?1:-1))
+    })
   }
-  main.addEventListener('pointerup',release)
-  main.addEventListener('pointercancel',release)
   next.onclick=()=>jump((active+1)%sections.length)
   const visible=new IntersectionObserver(entries=>{
     for(const e of entries)e.target.classList.toggle('in-view',e.isIntersecting)

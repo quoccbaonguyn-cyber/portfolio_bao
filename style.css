@@ -278,8 +278,7 @@ header .brand:before{content:'';display:inline-block;width:.55em;height:.55em;ma
 .atmosphere{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(115deg,#363b4226,transparent 45%,#35425012)}
 #identity .tag{color:#c4c9ce}
 #identity .tag i{border-radius:0;background:var(--silver);box-shadow:none}
-#identity h1 span{display:inline-block;animation:identity-enter .9s cubic-bezier(.17,.83,.25,1) backwards}
-#identity h1 span:last-child{animation-delay:.1s}
+#identity h1{animation:identity-enter .9s cubic-bezier(.17,.83,.25,1) backwards}
 @keyframes identity-enter{from{opacity:0;transform:translateY(.25em) rotate(2deg)}}
 #panel:has(.archive-home){max-width:1120px}
 .archive-home{width:100%;--tone:#c1cbd5;--ink:#c1cbd5}
@@ -453,4 +452,15 @@ main > section > .chapter-frame,.inline-collection,#lab-index,.sensor-replay .re
 }
 @media(max-aspect-ratio:1/1){
   #nexora .machine picture{mask-image:radial-gradient(ellipse 95% 78% at 54% 42%,#000 40%,#000c 78%,#0007)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  h1 span{display:inline-block}
+  h1:hover span{animation:glitch .35s steps(2,end) 1}
+}
+@keyframes glitch{
+  0%{text-shadow:0 0 0 transparent}
+  20%{text-shadow:-2px 0 #39e9ec,2px 0 #ff6351}
+  40%{text-shadow:2px 0 #39e9ec,-2px 0 #ff6351}
+  60%{text-shadow:-1px 0 #39e9ec,1px 0 #ff6351}
+  100%{text-shadow:0 0 0 transparent}
 }

@@ -37,6 +37,14 @@ const topics=[
   'Linux is where I explore processes, permissions and system logs. Those same signals show up in my work on NEXORA.',
   'I follow the journey of a packet, from a DNS lookup to a connection and the response that comes back.'
 ]
+const links=[
+  '', // TODO: link OSINT writeup/repo
+  '', // TODO: link Web Exploitation writeup/repo
+  '', // TODO: link Cryptography writeup/repo
+  '', // TODO: link Reverse Engineering writeup/repo
+  '', // TODO: link Linux writeup/repo
+  '', // TODO: link Networking writeup/repo
+]
 const names=[]
 document.querySelectorAll('[data-topic]').forEach((btn,i)=>{
   btn.dataset.num='0'+(i+1)
@@ -154,7 +162,7 @@ function openPanel(type){
     buttons.forEach((b,i)=>b.onclick=()=>select(i))
     select(0)
   }
-  else panel.innerHTML=figure(topicArt[+type])+'<small>CTF Archive / 0'+(+type+1)+'</small><h2>'+names[type]+'</h2><p>'+topics[type]+'</p><button class="link" data-topic="'+((+type+1)%6)+'">Next field →</button>'
+  else panel.innerHTML=figure(topicArt[+type])+'<small>CTF Archive / 0'+(+type+1)+'</small><h2>'+names[type]+'</h2><p>'+topics[type]+'</p>'+(links[+type]?'<a class="link" href="'+links[+type]+'" target="_blank" rel="noopener">View writeup ↗</a>':'')+'<button class="link" data-topic="'+((+type+1)%6)+'">Next field →</button>'
   pause(true)
   document.documentElement.style.overflow='hidden'
   if(!modal.open)modal.showModal()

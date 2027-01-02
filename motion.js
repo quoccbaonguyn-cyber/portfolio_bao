@@ -9,6 +9,7 @@ import {createFields} from './fields.js'
 export const titles=['Identity','Profile','Intelligence','Deconstruction','Infrastructure','Network','NEXORA','Contact']
 const sections=[...document.querySelectorAll('main > section')]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const narrow=matchMedia('(max-width: 700px)')
 export function jump(index){
   const section=sections[index]
   if(!section)return
@@ -96,9 +97,9 @@ export function motion(updateAudio){
     }
     if(dirty){
       dirty=false
-      replay(height,reduced.matches)
+      replay(height,(reduced.matches||narrow.matches))
       const bounds=sections.map(section=>section.getBoundingClientRect())
-      const shutdownPhase=reduced.matches?1:Math.max(0,Math.min(1,(.22-bounds[contactIndex].top/height)/.98))
+      const shutdownPhase=(reduced.matches||narrow.matches)?1:Math.max(0,Math.min(1,(.22-bounds[contactIndex].top/height)/.98))
       if(shutdownPhase!==previousShutdown){
         previousShutdown=shutdownPhase
         const dim=Math.min(1,shutdownPhase/.61)
@@ -111,21 +112,21 @@ export function motion(updateAudio){
         locator.inert=contactCopy.inert
       }
       updateAudio((.98-bounds[aboutIndex].top/height)/1.53,(.9-bounds[tunnelIndex].top/height)/1.56,(.83-bounds[coreIndex].top/height)/2.53,(.95-bounds[intelligenceIndex].top/height)/1.58,(.93-bounds[layersIndex].top/height)/1.58)
-      flight(bounds[coreIndex],height,reduced.matches)
-      courtShot(bounds[aboutIndex],height,reduced.matches,bounds[intelligenceIndex])
+      flight(bounds[coreIndex],height,(reduced.matches||narrow.matches))
+      courtShot(bounds[aboutIndex],height,(reduced.matches||narrow.matches),bounds[intelligenceIndex])
       let chapter=0
       for(const [i,bound] of bounds.entries()){
         if(bound.top<height*.48)chapter=i
         if(bound.top>height||bound.bottom<0)continue
         const incoming=Math.max(0,Math.min(1,bound.top/height))
         const outgoing=Math.max(0,Math.min(1,1-bound.bottom/height))
-        frames[i].style.setProperty('--entry',reduced.matches?0:incoming)
-        frames[i].style.setProperty('--exit',reduced.matches?0:outgoing)
+        frames[i].style.setProperty('--entry',(reduced.matches||narrow.matches)?0:incoming)
+        frames[i].style.setProperty('--exit',(reduced.matches||narrow.matches)?0:outgoing)
       }
-      courtMap(bounds[intelligenceIndex],height,reduced.matches)
-      layerDive(bounds[layersIndex],height,reduced.matches)
-      packetTunnel(bounds[tunnelIndex],height,reduced.matches)
-      tunnelExit(bounds[networkIndex],height,reduced.matches)
+      courtMap(bounds[intelligenceIndex],height,(reduced.matches||narrow.matches))
+      layerDive(bounds[layersIndex],height,(reduced.matches||narrow.matches))
+      packetTunnel(bounds[tunnelIndex],height,(reduced.matches||narrow.matches))
+      tunnelExit(bounds[networkIndex],height,(reduced.matches||narrow.matches))
       const inlineBounds=inlineBlocks.map(block=>block.getBoundingClientRect())
       const inWork=inlineBounds[0].top<height*.55&&inlineBounds[0].bottom>height*.45
       document.body.classList.toggle('inline-reading',inlineBounds.some(r=>r.height&&r.top<height&&r.bottom>0))
@@ -148,7 +149,7 @@ export function motion(updateAudio){
       }
       progress.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-height)+')'
     }
-    if(active>=2&&active<=4&&!reduced.matches){
+    if(active>=2&&active<=4&&!(reduced.matches||narrow.matches)){
       if(time-last>=40){fields(active,time,scrollY/innerHeight);last=time}
       schedule()
     }

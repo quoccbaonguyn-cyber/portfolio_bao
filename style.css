@@ -227,7 +227,11 @@ main section:last-of-type{margin:0;padding:0;min-height:100svh}
 #about .art img{object-position:center 39%;mask-image:linear-gradient(180deg,#0009,#000 24% 44%,#0003 75%,transparent)}
 #about .playbook{width:37%;right:5%;bottom:40%}
 }
-@media(prefers-reduced-motion:reduce){main section{min-height:auto;margin:0;padding:0}.chapter-frame{position:relative}}
+@media(prefers-reduced-motion:reduce),(max-width:700px){main section{min-height:auto;margin:0;padding:0}.chapter-frame{position:relative}}
+@media(max-width:700px){
+  main section:not(:first-of-type)>.chapter-frame{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  main section:not(:first-of-type)>.chapter-frame.in-view{opacity:1;transform:none}
+}
 @media(prefers-reduced-motion:no-preference){
 main section:where(:not(:last-of-type)){min-height:144svh;margin-bottom:-35svh;padding-bottom:0}
 main section:has(#lab-index:not([hidden])){margin-bottom:0}
@@ -338,7 +342,7 @@ main #infrastructure{min-height:232svh}
 #infrastructure .chapter-frame .art{transform:none;opacity:var(--tunnel-image,0)}
 #infrastructure .rows,#infrastructure h2{opacity:var(--tunnel-copy,0)}
 }
-@media(prefers-reduced-motion:reduce){.inline-collection{margin-top:0}}
+@media(prefers-reduced-motion:reduce),(max-width:700px){.inline-collection{margin-top:0}}
 .tunnel-exit{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .tunnel-exit[hidden]{display:none}
 #contact .chapter-frame{background-color:#030405;background-image:inherit}
@@ -379,7 +383,7 @@ main #network{min-height:230svh}
 .readout-panel img{display:block;width:100%;height:auto;margin:12px 0}
 .readout-panel p{color:#bac1c7;font-size:14px;line-height:1.4}
 @media(max-width:700px){.replay-panels{grid-template-columns:1fr;gap:8px}.replay-inner{padding:8svh 0}.replay-inner>small,.replay-panels small{font-size:10px}#nexora .replay-stage h2{margin:4px 0 14px}.capture-panel dl{margin:6px 0}.readout-panel img{margin:5px 0}}
-@media(prefers-reduced-motion:reduce){.sensor-replay{height:auto;margin:0}.replay-stage{position:relative}.readout-panel{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce),(max-width:700px){.sensor-replay{height:auto;margin:0}.replay-stage{position:relative}.readout-panel{opacity:1;transform:none}}
 .atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:2;background:none;pointer-events:none}
 .atmosphere[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.atmosphere{display:none}}

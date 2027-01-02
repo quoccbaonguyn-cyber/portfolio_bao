@@ -439,3 +439,6 @@ header .brand{background:#090b0de8;padding:0 .55em}
   .shot-mist{will-change:transform,opacity}
   .archive .art{mix-blend-mode:normal}
 }
+main > section:not(#contact) > .chapter-frame,.inline-collection,#lab-index{
+  background-image:radial-gradient(ellipse 90% 72% at 58% 36%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 78%);
+}

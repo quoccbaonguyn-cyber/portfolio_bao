@@ -78,7 +78,7 @@ export function motion(updateAudio){
       shotStart=time
     }
     if(shotStart!==null){
-      const t=Math.min(1,(time-shotStart)/1250)
+      const t=Math.min(1,(time-shotStart)/1550)
       const end=shotLayout.aboutTop+.6*height
       const y=shotFrom+(end-shotFrom)*t*t*(3-2*t)
       scrollTo({top:y,behavior:'instant'})
